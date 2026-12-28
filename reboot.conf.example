@@ -1,0 +1,3 @@
+# true: reboot after every successful daily APT run, even if no packages changed.
+# false: leave rebooting to the administrator.
+REBOOT_AFTER_UPGRADE=false

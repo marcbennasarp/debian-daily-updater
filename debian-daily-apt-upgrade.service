@@ -5,6 +5,7 @@ After=network-online.target
 
 [Service]
 Type=oneshot
+EnvironmentFile=-/etc/default/debian-daily-apt-upgrade
 ExecStart=/usr/local/sbin/debian-daily-apt-upgrade
 TimeoutStartSec=2h
 Nice=10

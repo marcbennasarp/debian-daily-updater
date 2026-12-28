@@ -7,7 +7,7 @@ Esta carpeta instala un temporizador de systemd que ejecuta `apt-get update` y `
 - Debian con systemd y APT.
 - Acceso como root para instalar, cambiar la hora o desinstalar el servicio.
 
-Los scripts se ejecutan sin interacción, conservan los archivos de configuración existentes cuando dpkg pregunta y permiten instalar dependencias nuevas. No cambian de versión mayor de Debian, eliminan paquetes ni reinician el equipo automáticamente. Una actualización de paquetes puede reiniciar servicios; revisa el registro y programa un reinicio aparte cuando sea necesario.
+Los scripts se ejecutan sin interacción, conservan los archivos de configuración existentes cuando dpkg pregunta y permiten instalar dependencias nuevas. No cambian de versión mayor de Debian ni eliminan paquetes. El reinicio automático es opcional y está desactivado por defecto. Una actualización de paquetes puede reiniciar servicios aunque el reinicio automático esté desactivado.
 
 ## Instalar
 
@@ -18,6 +18,16 @@ Revisa los scripts, copia esta carpeta al equipo Debian y ejecuta como root:
 ```
 
 El instalador guarda el estado previo de `apt-daily.timer` y `apt-daily-upgrade.timer`, instala el temporizador nuevo y desactiva los anteriores si estaban activos para evitar ejecuciones simultáneas de APT. La primera ejecución automática será a las próximas 04:00; instalarlo no inicia una actualización.
+
+## Reinicio automático opcional
+
+Edita `/etc/default/debian-daily-apt-upgrade` después de la instalación:
+
+```sh
+REBOOT_AFTER_UPGRADE=true
+```
+
+Usa `false` para desactivarlo de nuevo. Con `true`, el equipo se reinicia después de **cada ejecución diaria de APT completada correctamente**, incluso cuando no haya paquetes nuevos. Si falla la actualización, no se reinicia. El servicio lee este archivo en cada ejecución; no hace falta reiniciar el temporizador. El instalador conserva una configuración existente y el desinstalador deja el archivo para una futura instalación.
 
 ## Cambiar la hora
 
@@ -45,4 +55,4 @@ Ejecuta como root:
 /ruta/a/debian-daily-apt-updates/uninstall.sh
 ```
 
-El desinstalador se niega a interrumpir una actualización en curso. Elimina el temporizador y el servicio propios y restaura el estado anterior de los temporizadores de APT de Debian.
+El desinstalador se niega a interrumpir una actualización en curso. Elimina el temporizador y el servicio propios y restaura el estado anterior de los temporizadores de APT de Debian. Conserva `/etc/default/debian-daily-apt-upgrade`.

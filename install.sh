@@ -17,6 +17,9 @@ for unit in apt-daily.timer apt-daily-upgrade.timer; do
 done
 
 install -m 755 "$source_dir/apt-upgrade.sh" /usr/local/sbin/debian-daily-apt-upgrade
+if [ ! -e /etc/default/debian-daily-apt-upgrade ]; then
+    install -m 644 "$source_dir/reboot.conf.example" /etc/default/debian-daily-apt-upgrade
+fi
 install -m 644 "$source_dir/debian-daily-apt-upgrade.service" /etc/systemd/system/debian-daily-apt-upgrade.service
 install -m 644 "$source_dir/debian-daily-apt-upgrade.timer" /etc/systemd/system/debian-daily-apt-upgrade.timer
 systemctl daemon-reload
