@@ -7,7 +7,7 @@ This folder installs a systemd timer that runs `apt-get update` and `apt-get upg
 - Debian with systemd and APT.
 - Root access to install, reschedule, or uninstall the system service.
 
-The scripts run noninteractively, keep existing package configuration files when dpkg asks, and allow newly required dependencies. They do not perform a distribution release upgrade or remove packages. Automatic reboot is optional and disabled by default. Package upgrades may restart services even when automatic reboot is disabled.
+The scripts run noninteractively, keep existing package configuration files when dpkg asks, and allow newly required dependencies. They do not perform a distribution release upgrade or remove packages. Automatic reboot is enabled by default. Package upgrades may restart services even when automatic reboot is disabled.
 
 ## Install
 
@@ -19,7 +19,7 @@ Review the scripts, copy this folder to the Debian machine, then run as root:
 
 The installer saves the enabled state of `apt-daily.timer` and `apt-daily-upgrade.timer`, installs the new timer, and disables those timers if they were enabled to prevent overlapping APT runs. The first automatic run is the next 04:00; installation does not start an upgrade.
 
-## Optional automatic reboot
+## Configure automatic reboot
 
 Edit `/etc/default/debian-daily-apt-upgrade` after installation:
 
@@ -27,7 +27,7 @@ Edit `/etc/default/debian-daily-apt-upgrade` after installation:
 REBOOT_AFTER_UPGRADE=true
 ```
 
-Use `false` to disable it again. With `true`, the machine reboots after **every successful daily APT run**, including days with no package changes. A failed update does not trigger a reboot. The service reads this file on each run, so no timer restart is needed. The installer preserves an existing configuration file, and the uninstaller leaves it in place for a future reinstall.
+`true` is the default. Use `false` to disable automatic reboot. With `true`, the machine reboots after **every successful daily APT run**, including days with no package changes. A failed update does not trigger a reboot. The service reads this file on each run, so no timer restart is needed. The installer preserves an existing configuration file, and the uninstaller leaves it in place for a future reinstall.
 
 ## Change the time
 
