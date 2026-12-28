@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Debian package upgrade
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/debian-daily-apt-upgrade
+TimeoutStartSec=2h
+Nice=10
